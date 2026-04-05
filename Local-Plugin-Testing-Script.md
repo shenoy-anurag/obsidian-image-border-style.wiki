@@ -3,13 +3,17 @@ Save the code below to a file named `publish_plugin_local.sh` in the plugin repo
 ```bash
 #!/bin/bash
 
-PLUGIN_FOLDER="/Users/<username>/Documents/Notes/<ObsidianVaultName>/.obsidian/plugins/obsidian-image-style"
+VAULT_FOLDER="/Users/<username>/Documents/Notes/<ObsidianVaultName>"
+PLUGIN_FOLDER=".obsidian/plugins"
+PLUGIN_NAME="obsidian-image-style/"
+FULL_PATH="$VAULT_FOLDER/$PLUGIN_FOLDER/$PLUGIN_NAME"
 
 echo "Copying plugin files to Obsidian Vault..."
 
-cp ./manifest.json "$PLUGIN_FOLDER"
-cp ./main.js "$PLUGIN_FOLDER"
-cp ./styles.css "$PLUGIN_FOLDER"
+mkdir "$FULL_PATH"
+cp ./manifest.json "$FULL_PATH"
+cp ./main.js "$FULL_PATH"
+cp ./styles.css "$FULL_PATH"
 
 echo "Completed copying plugin files to Obsidian Vault!"
 
